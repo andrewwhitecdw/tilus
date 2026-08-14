@@ -70,6 +70,7 @@ class SharedMemoryAllocator:
         ):
             # merge three slots
             self.free_slots[before[-1]] = (self.free_slots[before[-1]][0], self.free_slots[after[0]][1])
+            del self.free_slots[after[0]]
         elif before and self.free_slots[before[-1]][1] == addr:
             # merge with previous slot
             self.free_slots[before[-1]] = (self.free_slots[before[-1]][0], addr + nbytes)
